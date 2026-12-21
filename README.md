@@ -1,0 +1,76 @@
+# LootAdvisor
+
+A standalone WoW Forever bag addon that recommends how to dispose of loot based
+on estimated net proceeds. It does not sell, auction, disenchant, or move items.
+
+| Icon | Meaning |
+| --- | --- |
+| V | Vendor |
+| A | Auction House |
+| D | Ordinary disenchant |
+| S | Save for disenchanting with Arcane Salvager |
+
+The letters are color-coded, placed at the lower-left of carried inventory slots
+and sized independently of Pawn. The normal item tooltip is never modified.
+Optional separate valuation tooltips appear only over the recommendation icon.
+All icons are click-through.
+
+## Installation
+
+Clone this repository as `World of Warcraft\...\Interface\AddOns\LootAdvisor`
+or extract the release ZIP into AddOns. The folder must directly contain
+`LootAdvisor.toc`. Restart the game when installing a newly added addon.
+
+Optional integrations:
+- Auctionator: item-link-specific resale quotes and item-ID material quotes.
+- Disenchant Buddy: normal disenchant outcomes; no bundled or duplicated loot table.
+- Pawn: suppress disposal icons on its upgrades by default. PawnSpecIcons can
+  coexist; it is not required and LootAdvisor does not modify its settings.
+
+## Settings
+
+Type `/la` for the per-character settings panel.
+
+- Toggle direct Auction House resale without disabling auction prices for materials.
+- Independently allow ordinary disenchanting and saving for Salvager.
+- Protect Pawn upgrades; unresolved Pawn results hide the icon.
+- Allow tradeable gear to be disenchanted on an alt (default on).
+- Hide recommendations if an enabled eligible price is unknown (default on).
+  Disable this only if you want the best *known* option even with incomplete data.
+- Enable an independent valuation tooltip (off by default).
+- `/la size 25-48` controls icon size as a percentage of slot width/height.
+- `/la gain 5` requires at least 5 silver improvement over vendoring.
+- `/la on`, `/la off`, `/la refresh`, `/la status`.
+
+## Valuation
+
+Vendor price is the game's per-unit sell price. Auction resale and estimated
+material proceeds both deduct a 5% auction cut; quotes are estimates rather than
+guarantees and omit deposits, sale probability and time. Disenchant estimates use
+the probability-weighted mean quantity for each outcome. Arcane Salvager adds
+0.5 expected units to dust/essence outcomes only, without changing shard/crystal
+quantity or material outcome probabilities. The per-craft consumable cost is
+not allocated. S can appear with the buff inactive because it recommends saving
+the item for later. Normal disenchant wins an equal rounded-copper tie with S;
+vendor wins ties overall, then auction, then ordinary DE.
+
+Actual binding is read from the bag instance rather than relying on BoE alone.
+Binding/data uncertainty suppresses recommendations. Bound gear is only
+considered for DE when the character knows Disenchant. Tradeable gear may be
+sent to an enchanter if the corresponding setting is enabled. Not every
+enchanter will have the required skill for every item; the initial version checks
+spell knowledge, not per-item enchanting skill requirements.
+
+## Scope and status
+
+v0.1.0 targets the stock WoW Forever bags (including Combined Backpack).
+Custom bag replacements and actual client API/tooltip compatibility require
+live testing. The additive Salvager model is supported by community measurements
+and is not an assertion about the exact server implementation. LootAdvisor
+never takes action on items.
+
+## Credits
+
+TKExalia. Design and API integration references: PawnSpecIcons, LootTracker
+(original author Daylight), and SkillUpForever. Pawn, Auctionator and Disenchant
+Buddy are optional separate addons; their source/assets are not bundled.
