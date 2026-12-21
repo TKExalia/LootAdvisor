@@ -26,8 +26,7 @@ or extract the release ZIP into AddOns. The folder must directly contain
 Optional integrations:
 - Auctionator: item-link-specific resale quotes and item-ID material quotes.
 - Disenchant Buddy: normal disenchant outcomes; no bundled or duplicated loot table.
-- Pawn: suppress disposal icons on its upgrades by default. PawnSpecIcons can
-  coexist; it is not required and LootAdvisor does not modify its settings.
+- Pawn: suppress disposal icons on its upgrades by default. PawnSpecIcons 0.2.3 or newer also protects independently detected two-handed upgrades against your currently equipped one-hand/off-hand gear. PawnSpecIcons is optional; LootAdvisor does not modify its settings.
 
 ## Settings
 
@@ -40,7 +39,7 @@ Type `/la` for the per-character settings panel.
 - Manually protect additional item IDs with `/la ignore <item link or ID>`. Use `/la unignore <item>` to remove a manual exception and `/la ignored` to list them. All copies of the item ID are protected on that character.
 - Toggle direct Auction House resale without disabling auction prices for materials.
 - Independently allow ordinary disenchanting and saving for Salvager.
-- Protect Pawn upgrades; unresolved Pawn results hide the icon.
+- Protect Pawn upgrades, including optional PawnSpecIcons cross-weapon results; unresolved results hide the icon. Toggle the companion comparison with `/psi weapons on/off`.
 - Allow tradeable gear to be disenchanted on an alt (default on).
 - Hide recommendations if an enabled eligible price is unknown (default on).
   Disable this only if you want the best *known* option even with incomplete data.
@@ -70,7 +69,7 @@ spell knowledge, not per-item enchanting skill requirements.
 
 ## Scope and status
 
-v0.1.3 targets the stock WoW Forever bags (including Combined Backpack and the separate reagent bag).
+v0.1.4 targets the stock WoW Forever bags (including Combined Backpack and the separate reagent bag).
 Custom bag replacements and actual client API/tooltip compatibility require
 live testing. The additive Salvager model is supported by community measurements
 and is not an assertion about the exact server implementation. LootAdvisor

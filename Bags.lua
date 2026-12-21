@@ -217,7 +217,12 @@ local function tooltipUpdate()
     tooltip:Show()
     lastTooltip,lastResult=hovered,r
 end
+local companionSubscribed
 local function providers()
+    local companion=PawnSpecIconsAPI
+    if not companionSubscribed and companion and companion.version==1 and type(companion.RegisterForUpdates)=="function" then
+        companionSubscribed=pcall(companion.RegisterForUpdates,LA.Invalidate)
+    end
     local api=LA.AuctionAPI()
     if not subscribed and api and type(api.RegisterForDBUpdate)=="function" then
         subscribed=pcall(api.RegisterForDBUpdate,"LootAdvisor",LA.Invalidate)

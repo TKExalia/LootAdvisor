@@ -4,8 +4,7 @@
 
 Default branch: main. Keep manifest, Core.VERSION and CHANGELOG.md consistent.
 Use small tested commits, and continue autonomously until a live test or
-decision is needed. Do not change Pawn, PawnSpecIcons, Auctionator, SkillUpForever
-or LootTracker to make LootAdvisor work. Preserve their existing behaviour.
+decision is needed. Do not patch external addons to make LootAdvisor work. Preserve existing behaviour; the separately authorized PawnSpecIcons 0.2.3 comparison integration uses a versioned public API.
 
 ### Modules
 
@@ -72,3 +71,7 @@ User requests top-left, game textures by default, letters optional. Vendor uses 
 
 ## v0.1.3
 Known profession tools are excluded by stable item IDs and fishing pole weapon subclass, not locale-specific names. Verify on Mining Pick 2901, Skinning Knife 7005, any Forever alternate knife (e.g. Keen 269716 or Yeti 287069) and fishing poles. Included client records for future tools do not imply availability. Manual ID exceptions allow new/unlisted tools and situational gear to be protected without an addon update. Applies to all copies of a given ID on the current character. /la unignore removes manual protection only; other filters still apply.
+
+## v0.1.4
+
+PawnSpecIcons 0.2.3 offers an opt-in/out cross-weapon comparison enabled by default. Keep the native Pawn arrow predicate as the first protection gate. If it returns false, consult the version-1 PawnSpecIconsAPI.GetCrossWeaponUpgrades; nonempty results protect the item, empty results permit normal valuation, and nil/error results defer. Without the compatible API, keep the original behavior. Subscribe once to RegisterForUpdates so /psi weapons on/off refreshes both addons; equipment changes and Pawn refreshes are already observed. Check actual 1H/shield plus 2H upgrades in-game before using disposal recommendations on those items.

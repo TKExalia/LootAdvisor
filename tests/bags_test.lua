@@ -74,6 +74,8 @@ function LA.Evaluate(slot)
     if protected then return {protected=true} end
     return {method=slot.bound and "vendor" or "auction",item={},values={}}
 end
+local notify
+PawnSpecIconsAPI={version=1,RegisterForUpdates=function(callback)notify=callback end}
 function LA.AuctionAPI()end
 function LA.ClearRequest()end
 function LA.Command()end
@@ -97,6 +99,9 @@ LA.Settings().letterMarkers=true;LA.Invalidate();flush()
 assert(not marker(bank))
 assert(not marker(reagent))
 assert(calls==12,"distinct binding needs distinct cached valuations across style refreshes")
+assert(type(notify)=="function")
+protected=true;notify();flush();assert(not marker(first).visible)
+protected=false;notify();flush();assert(marker(first).visible)
 LA.Settings().equipmentOnly=false;LA.Invalidate();flush()
 assert(marker(reagent).visible and not marker(bank))
 LA.Settings().equipmentOnly=true;LA.Invalidate();flush()

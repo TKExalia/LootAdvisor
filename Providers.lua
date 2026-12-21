@@ -102,7 +102,16 @@ function LA.PawnUpgrade(link, isGear)
     if type(PawnShouldItemLinkHaveUpgradeArrow)~="function" then return nil end
     local arrow=LA.Safe(PawnShouldItemLinkHaveUpgradeArrow,link,true)
     if type(arrow)~="boolean" then return nil end
-    return arrow
+    if arrow then return true end
+    -- The optional companion can identify an additional 2H upgrade that
+    -- Pawn's native advisor suppresses. Unknown scores must not invite disposal.
+    local api=PawnSpecIconsAPI
+    if api and api.version==1 and type(api.GetCrossWeaponUpgrades)=="function" then
+        local upgrades=LA.Safe(api.GetCrossWeaponUpgrades,link)
+        if type(upgrades)~="table" then return nil end
+        return #upgrades>0
+    end
+    return false
 end
 function LA.Evaluate(slot, settings)
     local item=LA.ReadMetadata(slot)

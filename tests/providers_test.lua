@@ -41,6 +41,17 @@ PawnShouldItemLinkHaveUpgradeArrow=function()return nil end
 eq(value(),nil)
 PawnShouldItemLinkHaveUpgradeArrow=function()return false end
 eq(value().method,"auction")
+-- The companion's independently scored 2H upgrades suppress disposal.
+PawnSpecIconsAPI={version=1,GetCrossWeaponUpgrades=function(link)eq(link,slotLink);return {{name="Arms"}} end}
+eq(value().protected,true)
+PawnSpecIconsAPI.GetCrossWeaponUpgrades=function()return nil end
+eq(value(),nil)
+PawnSpecIconsAPI.GetCrossWeaponUpgrades=function()error("pending score")end
+eq(value(),nil)
+PawnSpecIconsAPI.GetCrossWeaponUpgrades=function()return {} end
+eq(value().method,"auction")
+PawnSpecIconsAPI.version=99;eq(value().method,"auction")
+PawnSpecIconsAPI=nil
 Auctionator.API.v1.GetAuctionPriceByItemLink=function()return nil end
 eq(value().method,nil)
 db.auction=false;eq(value().method,"salvager")

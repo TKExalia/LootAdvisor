@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4 — 2026-12-21
+
+- Protect two-handed weapons identified as upgrades by PawnSpecIcons 0.2.3’s optional cross-weapon comparison, even if Pawn’s own arrow is absent.
+- Invalidate recommendation cache on comparison-option changes, defer on incomplete scores and preserve native Pawn protection without the companion.
+- Regression coverage for companion positives, negatives, pending/error results, version compatibility and refresh notifications. Live testing pending.
+
 ## 0.1.3 — 2026-12-21
 
 - Default-on per-character profession-tool protection (mining picks, skinning knives including Forever quest alternatives, fishing poles, and common crafting tools).
