@@ -21,26 +21,40 @@ local function render(button,key,result,slot)
         local frame=CreateFrame("Frame",nil,button)
         frame:EnableMouse(false)
         frame:SetFrameLevel(button:GetFrameLevel()+6)
-        frame:SetPoint("BOTTOMLEFT",button,"BOTTOMLEFT",1,1)
+        frame:SetPoint("TOPLEFT",button,"TOPLEFT",1,-1)
         local bg=frame:CreateTexture(nil,"BACKGROUND")
         bg:SetAllPoints(); bg:SetColorTexture(.025,.025,.035,.94)
+        local icon=frame:CreateTexture(nil,"ARTWORK")
+        icon:SetPoint("TOPLEFT",frame,"TOPLEFT",1,-1)
+        icon:SetPoint("BOTTOMRIGHT",frame,"BOTTOMRIGHT",-1,1)
+        icon:SetTexCoord(.08,.92,.08,.92)
+        icon:Hide()
         local text=frame:CreateFontString(nil,"OVERLAY","GameFontNormalSmall")
         text:SetPoint("CENTER")
-        o={frame=frame,text=text}
+        o={frame=frame,text=text,icon=icon}
         overlays[button]=o
     end
-    local size=math.max(8,math.floor(math.min(button:GetWidth(),button:GetHeight())*LA.Settings().size/100))
-    local data=LA.Methods[result.method]
+    local settings=LA.Settings()
+    local size=math.max(8,math.floor(math.min(button:GetWidth(),button:GetHeight())*settings.size/100))
+    local style,visual,color=LA.MarkerVisual(result.method,settings)
     if o.size~=size then
         o.frame:SetSize(size,size)
         local font=o.text:GetFont()
         if font then o.text:SetFont(font,math.max(8,math.floor(size*.78)),"OUTLINE") end
         o.size=size
     end
-    if o.method~=result.method then
-        o.text:SetText(data.letter)
-        o.text:SetTextColor(unpack(data.color))
-        o.method=result.method
+    if o.style~=style or o.visual~=visual then
+        if style=="letter" then
+            o.icon:Hide()
+            o.text:SetText(visual)
+            o.text:SetTextColor(unpack(color))
+            o.text:Show()
+        else
+            o.text:Hide()
+            o.icon:SetTexture(visual)
+            o.icon:Show()
+        end
+        o.style,o.visual=style,visual
     end
     o.key,o.result,o.slot=key,result,slot
     if not o.frame:IsShown() then o.frame:Show() end

@@ -1,6 +1,8 @@
 local _, LA = ...
 local options={
     {"enabled","Show inventory recommendations"},
+    {"letterMarkers","Use letters instead of game icons"},
+    {"distinctSalvagerIcon","Use a separate Arcane Salvager game icon"},
     {"equipmentOnly","Only show icons on equippable items"},
     {"ignoreTrinkets","Ignore trinkets"},
     {"ignoreRelics","Ignore relics"},
@@ -20,7 +22,7 @@ end
 local function createSettings()
     if settingsFrame then return settingsFrame end
     local f=CreateFrame("Frame","LootAdvisorSettings",UIParent,"BasicFrameTemplateWithInset")
-    f:SetSize(450,480)
+    f:SetSize(450,150+#options*30)
     f:SetPoint("CENTER")
     f:SetFrameStrata("DIALOG")
     f:SetMovable(true)
@@ -46,7 +48,7 @@ local function createSettings()
     note:SetPoint("TOPLEFT",23,-32-#options*30)
     note:SetWidth(398)
     note:SetJustifyH("LEFT")
-    note:SetText("V Vendor   A Auction   D Disenchant   S Salvager\nNet estimates after 5% AH cut. S can recommend saving gear for later.\nDisabling Auction resale still uses AH material prices.")
+    note:SetText("Letters: V Vendor, A Auction, D Disenchant, S Salvager.\nGame icons share Disenchant by default. Salvager can mean save for later.\nAll AH values deduct 5%; material prices are always used for DE.")
     local help=f:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")
     help:SetPoint("TOPLEFT",23,-94-#options*30)
     help:SetText("/la size 25-48   |   /la gain <silver>   |   /la status")
@@ -74,6 +76,8 @@ function LA.Command(input)
         msg("Equippable only "..(db.equipmentOnly and "on" or "off")
             .." | Ignore trinkets "..(db.ignoreTrinkets and "on" or "off")
             .." | Ignore relics "..(db.ignoreRelics and "on" or "off"))
+        msg("Marker style "..(db.letterMarkers and "letters" or "game icons")
+            .." | Distinct Salvager icon "..(db.distinctSalvagerIcon and "on" or "off"))
     elseif command=="on" or command=="off" then
         db.enabled=command=="on"; changed()
     elseif command=="size" then

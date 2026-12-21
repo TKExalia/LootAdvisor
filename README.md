@@ -10,8 +10,10 @@ on estimated net proceeds. It does not sell, auction, disenchant, or move items.
 | D | Ordinary disenchant |
 | S | Save for disenchanting with Arcane Salvager |
 
-The letters are color-coded, placed at the lower-left of carried inventory slots
-and sized independently of Pawn. The normal item tooltip is never modified.
+Markers are placed at the top-left of carried inventory slots and sized
+independently of Pawn. Native game icons are the default (gold coins for Vendor,
+parchment for Auction, Disenchant spell icon for both D and S). Enable the
+letter mode or the separate Arcane Salvager item icon in settings. The normal item tooltip is never modified.
 Optional separate valuation tooltips appear only over the recommendation icon.
 All icons are click-through.
 
@@ -31,6 +33,7 @@ Optional integrations:
 
 Type `/la` for the per-character settings panel.
 
+- Optional color-coded letters instead of native game icons; optionally distinguish the Salvager icon.
 - Equippable items only (default on); disable to include materials and consumables, including the reagent bag.
 - Independently ignore trinkets or relics (both default off).
 - Toggle direct Auction House resale without disabling auction prices for materials.
@@ -65,7 +68,7 @@ spell knowledge, not per-item enchanting skill requirements.
 
 ## Scope and status
 
-v0.1.1 targets the stock WoW Forever bags (including Combined Backpack and the separate reagent bag).
+v0.1.2 targets the stock WoW Forever bags (including Combined Backpack and the separate reagent bag).
 Custom bag replacements and actual client API/tooltip compatibility require
 live testing. The additive Salvager model is supported by community measurements
 and is not an assertion about the exact server implementation. LootAdvisor

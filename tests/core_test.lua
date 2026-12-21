@@ -41,4 +41,17 @@ db.ignoreRelics=true;eq(LA.Choose(item,v,db,false),nil)
 item.equipLoc="INVTYPE_TRINKET";db.ignoreTrinkets=false;eq(LA.Choose(item,v,db,false),"vendor")
 item.equipLoc="INVTYPE_BAG";eq(LA.Choose(item,v,db,false),"vendor")
 db.enabled=false;eq(LA.Choose(item,v,db,false),nil)
+-- Shared visual, not shared valuation. Letters always distinguish D/S.
+local style,icon=LA.MarkerVisual("vendor",db)
+eq(style,"icon");eq(icon,LA.Methods.vendor.icon)
+local _,de=LA.MarkerVisual("disenchant",db)
+local _,sal=LA.MarkerVisual("salvager",db);eq(de,sal)
+db.distinctSalvagerIcon=true
+local _,fallback=LA.MarkerVisual("salvager",db);eq(fallback,de)
+LA.SalvagerIcon=function()return 12345 end
+local _,distinct=LA.MarkerVisual("salvager",db);eq(distinct,12345)
+db.letterMarkers=true
+local mode,letter=LA.MarkerVisual("salvager",db)
+eq(mode,"letter");eq(letter,"S")
+local _,d=LA.MarkerVisual("disenchant",db);eq(d,"D")
 print("core regression passed")

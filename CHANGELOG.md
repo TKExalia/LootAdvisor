@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 — 2026-12-21
+
+- Move recommendation markers to the top-left of bag slots.
+- Default to native game textures (gold coins, auction parchment, and Disenchant), with a per-character letter-mode toggle.
+- Share the Disenchant texture for ordinary and boosted DE by default; optional separate Salvager item texture with fallback. Valuation remains unchanged.
+- Extend regression coverage for marker position, live visual-mode toggles and fallback. In-game rendering pending.
+
 ## 0.1.1 — 2026-12-21
 
 - Default to recommendations for equippable items only; per-character opt-out.

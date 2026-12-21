@@ -19,13 +19,19 @@ function Frame:GetParent()return self.parent end
 function Frame:GetName()return self.name end
 function Frame:GetFont()return "font" end
 function Frame:SetText(s)self.text=s end
+function Frame:SetTexture(s)self.texture=s end
+function Frame:SetPoint(...) self.point={...} end
 function Frame:SetTextColor(...)self.color={...}end
-for _,name in ipairs({"EnableMouse","SetFrameLevel","SetPoint","SetSize","SetFont","SetAllPoints","SetColorTexture","RegisterEvent"})do Frame[name]=noop end
+for _,name in ipairs({"EnableMouse","SetFrameLevel","SetTexCoord","SetSize","SetFont","SetAllPoints","SetColorTexture","RegisterEvent"})do Frame[name]=noop end
 local function new(parent)
     local f=setmetatable({parent=parent,scripts={},visible=true},Frame)
     return f
 end
-function Frame:CreateTexture()return new(self) end
+function Frame:CreateTexture(_,layer)
+    local texture=new(self)
+    if layer=="ARTWORK" then self.markerTexture=texture end
+    return texture
+end
 function Frame:CreateFontString()self.label=new(self);return self.label end
 function CreateFrame(_,_,parent)
     local f=new(parent);frames[#frames+1]=f;return f
@@ -78,11 +84,19 @@ local function marker(button)
     for _,f in ipairs(frames)do if f.parent==button then return f end end
 end
 flush()
-assert(marker(first).label.text=="A" and marker(first).visible)
-assert(marker(second).label.text=="V" and marker(second).visible)
+assert(marker(first).point[1]=="TOPLEFT" and marker(first).point[3]=="TOPLEFT")
+assert(marker(first).markerTexture.texture==LA.Methods.auction.icon and marker(first).visible)
+assert(marker(second).markerTexture.texture==LA.Methods.vendor.icon and marker(second).visible)
+assert(not marker(first).label.visible)
+LA.Settings().letterMarkers=true;LA.Invalidate();flush()
+assert(marker(first).label.text=="A" and marker(first).label.visible and not marker(first).markerTexture.visible)
+assert(marker(second).label.text=="V")
+LA.Settings().letterMarkers=false;LA.Invalidate();flush()
+assert(marker(first).markerTexture.visible and not marker(first).label.visible)
+LA.Settings().letterMarkers=true;LA.Invalidate();flush()
 assert(not marker(bank))
 assert(not marker(reagent))
-assert(calls==3,"distinct binding needs distinct cached valuations")
+assert(calls==12,"distinct binding needs distinct cached valuations across style refreshes")
 LA.Settings().equipmentOnly=false;LA.Invalidate();flush()
 assert(marker(reagent).visible and not marker(bank))
 LA.Settings().equipmentOnly=true;LA.Invalidate();flush()

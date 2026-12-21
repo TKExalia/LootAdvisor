@@ -66,3 +66,6 @@ auction sale risk are not yet implemented.
 ## v0.1.1
 User confirmed V/A and Pawn-protected icons appear in Combined Backpack. The reagent bag was omitted by the bag ID restriction; include its enum ID (5 fallback on Forever) while excluding bank slots. Default to only equippable items by GetItemInfo equipLoc, independent of disenchant quality/class eligibility. Individual trinket/relic exclusions default off. Preserve existing settings, hide excluded slots before price queries, and invalidate caches on toggles. Test both on and off in-game; first separate-reagent-bag rendering still needs verification.
 Existing binding logic retained: bindType 1 never counts as transferable, even if a slot reports unbound. New explicit test checks BoP excludes auction, DE and Salvager when Disenchant is not known, and allows DE/S when it is known.
+
+## v0.1.2
+User requests top-left, game textures by default, letters optional. Vendor uses INV_Misc_Coin_02, AH uses INV_Misc_Note_01, both DE methods use INV_Enchant_Disenchant by default. Distinct Salvager toggle resolves item 279985 through the client icon API; it falls back to DE if unavailable. Neither display setting affects valuations, priority or Pawn protection. Verify visual rendering and placement in-game (especially potential overlap with Pawn if protection is explicitly disabled).

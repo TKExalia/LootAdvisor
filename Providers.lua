@@ -57,6 +57,13 @@ function LA.KnowsDE()
     if type(known)=="boolean" then return known end
     return LA.Safe(IsPlayerSpell,13262)==true
 end
+function LA.SalvagerIcon()
+    -- Resolve the actual Forever item icon through the game client. Fallback
+    -- is supplied by MarkerVisual if the item icon is not yet available.
+    local icon=C_Item and LA.Safe(C_Item.GetItemIconByID,279985)
+    if not icon then icon=LA.Safe(GetItemIcon,279985) end
+    if (type(icon)=="number" and icon>0) or (type(icon)=="string" and icon~="") then return icon end
+end
 function LA.SalvagerActive()
     local aura=C_UnitAuras and LA.Safe(C_UnitAuras.GetPlayerAuraBySpellID,1283701)
     return type(aura)=="table"

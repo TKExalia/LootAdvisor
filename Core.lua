@@ -1,17 +1,18 @@
 local _, LA = ...
-LA.VERSION = "0.1.1"
+LA.VERSION = "0.1.2"
 LA.AUCTION_FACTOR = 0.95
 LA.SALVAGER_BONUS = 0.5
 LA.Order = {"vendor", "auction", "disenchant", "salvager"}
 LA.Methods = {
-    vendor = {label="Vendor", letter="V", color={1, .77, .31}},
-    auction = {label="Auction", letter="A", color={.36, .75, 1}},
-    disenchant = {label="Disenchant", letter="D", color={.80, .62, 1}},
-    salvager = {label="Arcane Salvager", letter="S", color={.38, 1, .65}},
+    vendor = {label="Vendor", letter="V", color={1, .77, .31}, icon="Interface\\Icons\\INV_Misc_Coin_02"},
+    auction = {label="Auction", letter="A", color={.36, .75, 1}, icon="Interface\\Icons\\INV_Misc_Note_01"},
+    disenchant = {label="Disenchant", letter="D", color={.80, .62, 1}, icon="Interface\\Icons\\INV_Enchant_Disenchant"},
+    salvager = {label="Arcane Salvager", letter="S", color={.38, 1, .65}, icon="Interface\\Icons\\INV_Enchant_Disenchant"},
 }
 local defaults = {
     enabled=true, auction=true, disenchant=true, salvager=true, protectPawn=true,
     equipmentOnly=true, ignoreTrinkets=false, ignoreRelics=false,
+    letterMarkers=false, distinctSalvagerIcon=false,
     altDE=true, requireComplete=true, iconTooltip=false, size=42, minGain=0,
 }
 function LA.Settings()
@@ -23,6 +24,18 @@ function LA.Settings()
     if not LA.Finite(db.minGain) then db.minGain=0 end
     if not LA.Finite(db.size) or db.size < 25 or db.size > 48 then db.size=42 end
     return db
+end
+-- Choose visuals without changing the valuation method. The default shared
+-- disenchant icon intentionally represents both ordinary and Salvager DE.
+function LA.MarkerVisual(method,settings)
+    local data=LA.Methods[method]
+    if not data then return nil end
+    if settings.letterMarkers then return "letter",data.letter,data.color end
+    local icon=data.icon
+    if method=="salvager" and settings.distinctSalvagerIcon and LA.SalvagerIcon then
+        icon=LA.SalvagerIcon() or icon
+    end
+    return "icon",icon
 end
 function LA.Plain(value)
     if type(issecretvalue) == "function" and issecretvalue(value) then return nil end

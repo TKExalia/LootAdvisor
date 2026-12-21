@@ -59,4 +59,11 @@ equipLoc="INVTYPE_TRINKET";db.ignoreTrinkets=true;eq(value().excluded,true)
 equipLoc="INVTYPE_RELIC";eq(value().method,"vendor")
 db.ignoreRelics=true;eq(value().excluded,true)
 equipLoc="INVTYPE_HEAD";eq(value().method,"vendor")
+C_Item.GetItemIconByID=function(id)eq(id,279985);return 12345 end
+eq(LA.SalvagerIcon(),12345)
+C_Item.GetItemIconByID=function()return nil end
+GetItemIcon=function(id)eq(id,279985);return "legacy texture" end
+eq(LA.SalvagerIcon(),"legacy texture")
+GetItemIcon=function()return nil end
+eq(LA.SalvagerIcon(),nil)
 print("provider regression passed")
