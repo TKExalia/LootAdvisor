@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 — 2026-12-21
+
+- Default-on per-character profession-tool protection (mining picks, skinning knives including Forever quest alternatives, fishing poles, and common crafting tools).
+- Manual per-character item-ID exclusions: /la ignore, /la unignore, /la ignored. Manual exclusions are independent of the profession-tool setting.
+- Filter excluded items before Pawn and pricing calls. Regression coverage for both exception types.
+
 ## 0.1.2 — 2026-12-21
 
 - Move recommendation markers to the top-left of bag slots.

@@ -5,10 +5,13 @@ local db=LA.Settings()
 local function eq(a,b) assert(a==b,tostring(a).." ~= "..tostring(b)) end
 local bound=false
 local equipLoc="INVTYPE_HEAD"
+local subID=1
+local classID=4
+local itemID=8176
 local bindType=2
 local slotLink="|Hitem:8176::::::::|h[Nightscape Headband]|h"
-C_Container={GetContainerItemInfo=function()return {stackCount=1,itemID=8176,hyperlink=slotLink,isBound=bound}end}
-C_Item={GetItemInfo=function()return "Nightscape Headband",slotLink,2,41,36,"Armor","Leather",1,equipLoc,1,100,4,1,bindType end}
+C_Container={GetContainerItemInfo=function()return {stackCount=1,itemID=itemID,hyperlink=slotLink,isBound=bound}end}
+C_Item={GetItemInfo=function()return "Nightscape Headband",slotLink,2,41,36,"Armor","Leather",1,equipLoc,1,100,classID,subID,bindType end}
 Auctionator={API={v1={GetAuctionPriceByItemLink=function(_,link)eq(link,slotLink);return 1000 end,GetAuctionPriceByItemID=function(_,id)eq(id,11137);return 100 end}}}
 DisenchantBuddy={API={v1={GetDisenchantResults=function(_,id)eq(id,8176);return {{itemId=11137,probability=100,minQuantity=2,maxQuantity=5}}end}}}
 IsSpellKnown=function()return false end
@@ -59,6 +62,14 @@ equipLoc="INVTYPE_TRINKET";db.ignoreTrinkets=true;eq(value().excluded,true)
 equipLoc="INVTYPE_RELIC";eq(value().method,"vendor")
 db.ignoreRelics=true;eq(value().excluded,true)
 equipLoc="INVTYPE_HEAD";eq(value().method,"vendor")
+-- Confirm exclusions are applied before calling pricing or Pawn.
+db.equipmentOnly=false;db.ignoreProfessionTools=true
+itemID=2901;classID=2;subID=14;equipLoc="INVTYPE_WEAPONMAINHAND"
+PawnShouldItemLinkHaveUpgradeArrow=function() error("Excluded item reached Pawn") end
+eq(value().excluded,true);eq(value().values,nil)
+itemID=7005;eq(value().excluded,true)
+itemID=99999;subID=20;eq(value().excluded,true)
+subID=15;db.ignoredItems[itemID]=true;eq(value().excluded,true)
 C_Item.GetItemIconByID=function(id)eq(id,279985);return 12345 end
 eq(LA.SalvagerIcon(),12345)
 C_Item.GetItemIconByID=function()return nil end

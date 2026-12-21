@@ -1,5 +1,5 @@
 local _, LA = ...
-LA.VERSION = "0.1.2"
+LA.VERSION = "0.1.3"
 LA.AUCTION_FACTOR = 0.95
 LA.SALVAGER_BONUS = 0.5
 LA.Order = {"vendor", "auction", "disenchant", "salvager"}
@@ -11,13 +11,14 @@ LA.Methods = {
 }
 local defaults = {
     enabled=true, auction=true, disenchant=true, salvager=true, protectPawn=true,
-    equipmentOnly=true, ignoreTrinkets=false, ignoreRelics=false,
+    equipmentOnly=true, ignoreTrinkets=false, ignoreRelics=false, ignoreProfessionTools=true,
     letterMarkers=false, distinctSalvagerIcon=false,
     altDE=true, requireComplete=true, iconTooltip=false, size=42, minGain=0,
 }
 function LA.Settings()
     if type(LootAdvisorDB) ~= "table" then LootAdvisorDB = {} end
     local db = LootAdvisorDB
+    if type(db.ignoredItems)~="table" then db.ignoredItems={} end
     for k,v in pairs(defaults) do
         if type(db[k]) ~= type(v) then db[k]=v end
     end
@@ -81,10 +82,40 @@ function LA.ExpectedDE(outcomes, price)
     if math.abs(probability-100)>0.25 then return nil,nil,"Incomplete outcome probabilities" end
     return LA.Round(normal),LA.Round(boosted)
 end
+-- Explicit IDs rather than translated names. Include the Forever quest
+-- and alternate tools that are easily mistaken for expendable weapons.
+local professionTools={
+    [2901]=true,   -- Mining Pick
+    [7005]=true,   -- Skinning Knife
+    [12709]=true,  -- Pip's Skinner (Finkle's in Classic)
+    [269716]=true, -- Keen Skinning Knife
+    [287069]=true, -- Yeti Skinner
+    [19901]=true,  -- Zulian Slicer (Classic/client record; future protection)
+    [259229]=true, -- Vindael's Spectral Pickaxe
+    [260811]=true, -- Gnomish Army Knife (client record; if available)
+    [5956]=true,   -- Blacksmith Hammer
+    [6219]=true,   -- Arclight Spanner
+    [10498]=true,  -- Gyromatic Micro-Adjustor
+    [6218]=true, [6339]=true, [11130]=true, [11145]=true, [16207]=true, -- Runed rods
+}
+function LA.IsProfessionTool(item)
+    if item.id and professionTools[item.id] then return true end
+    -- Weapon subclass 20 is a fishing pole, including rare/special poles.
+    return (item.classID==2 and item.subID==20)
+        or item.equipLoc=="INVTYPE_PROFESSION_TOOL"
+        or item.equipLoc=="INVTYPE_PROFESSION_GEAR"
+end
+function LA.ParseItemID(value)
+    if type(value)~="string" then return nil end
+    local id=tonumber(value:match("^%s*(%d+)%s*$") or value:match("item:(%d+)"))
+    if LA.Finite(id) and id>=1 and id<=2147483647 and id%1==0 then return id end
+end
 -- Equipped-slot filtering is separate from disenchant eligibility; white/grey
 -- equippable items, bags and other wearable items may still have resale value.
 function LA.InScope(item, settings)
     local slot=item.equipLoc
+    if item.id and settings.ignoredItems and settings.ignoredItems[item.id] then return false end
+    if settings.ignoreProfessionTools and LA.IsProfessionTool(item) then return false end
     if settings.equipmentOnly and (type(slot)~="string" or slot=="" or slot=="INVTYPE_NON_EQUIP_IGNORE") then return false end
     if settings.ignoreTrinkets and slot=="INVTYPE_TRINKET" then return false end
     if settings.ignoreRelics and slot=="INVTYPE_RELIC" then return false end

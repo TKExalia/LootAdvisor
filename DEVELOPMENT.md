@@ -69,3 +69,6 @@ Existing binding logic retained: bindType 1 never counts as transferable, even i
 
 ## v0.1.2
 User requests top-left, game textures by default, letters optional. Vendor uses INV_Misc_Coin_02, AH uses INV_Misc_Note_01, both DE methods use INV_Enchant_Disenchant by default. Distinct Salvager toggle resolves item 279985 through the client icon API; it falls back to DE if unavailable. Neither display setting affects valuations, priority or Pawn protection. Verify visual rendering and placement in-game (especially potential overlap with Pawn if protection is explicitly disabled).
+
+## v0.1.3
+Known profession tools are excluded by stable item IDs and fishing pole weapon subclass, not locale-specific names. Verify on Mining Pick 2901, Skinning Knife 7005, any Forever alternate knife (e.g. Keen 269716 or Yeti 287069) and fishing poles. Included client records for future tools do not imply availability. Manual ID exceptions allow new/unlisted tools and situational gear to be protected without an addon update. Applies to all copies of a given ID on the current character. /la unignore removes manual protection only; other filters still apply.

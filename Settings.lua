@@ -6,6 +6,7 @@ local options={
     {"equipmentOnly","Only show icons on equippable items"},
     {"ignoreTrinkets","Ignore trinkets"},
     {"ignoreRelics","Ignore relics"},
+    {"ignoreProfessionTools","Ignore profession tools (picks, knives, poles, etc.)"},
     {"auction","Consider direct Auction House resale"},
     {"disenchant","Consider ordinary disenchanting"},
     {"salvager","Consider future Arcane Salvager disenchanting"},
@@ -22,7 +23,7 @@ end
 local function createSettings()
     if settingsFrame then return settingsFrame end
     local f=CreateFrame("Frame","LootAdvisorSettings",UIParent,"BasicFrameTemplateWithInset")
-    f:SetSize(450,150+#options*30)
+    f:SetSize(450,165+#options*30)
     f:SetPoint("CENTER")
     f:SetFrameStrata("DIALOG")
     f:SetMovable(true)
@@ -51,7 +52,7 @@ local function createSettings()
     note:SetText("Letters: V Vendor, A Auction, D Disenchant, S Salvager.\nGame icons share Disenchant by default. Salvager can mean save for later.\nAll AH values deduct 5%; material prices are always used for DE.")
     local help=f:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")
     help:SetPoint("TOPLEFT",23,-94-#options*30)
-    help:SetText("/la size 25-48   |   /la gain <silver>   |   /la status")
+    help:SetText("/la size 25-48   |   /la gain <silver>   |   /la status\n/la ignore <item link or ID>   |   /la unignore <item>   |   /la ignored")
     f:SetScript("OnShow",function()
         local db=LA.Settings()
         for k,box in pairs(boxes) do box:SetChecked(db[k]) end
@@ -75,9 +76,28 @@ function LA.Command(input)
             .." | Pawn protection "..(db.protectPawn and "on" or "off"))
         msg("Equippable only "..(db.equipmentOnly and "on" or "off")
             .." | Ignore trinkets "..(db.ignoreTrinkets and "on" or "off")
-            .." | Ignore relics "..(db.ignoreRelics and "on" or "off"))
+            .." | Ignore relics "..(db.ignoreRelics and "on" or "off")
+            .." | Profession tools "..(db.ignoreProfessionTools and "protected" or "included"))
         msg("Marker style "..(db.letterMarkers and "letters" or "game icons")
             .." | Distinct Salvager icon "..(db.distinctSalvagerIcon and "on" or "off"))
+    elseif command=="ignore" or command=="unignore" then
+        local id=LA.ParseItemID(arg)
+        if not id then msg("Use /la "..command.." followed by an item ID or linked item."); return end
+        if command=="ignore" then db.ignoredItems[id]=true
+        else db.ignoredItems[id]=nil end
+        changed()
+        msg((command=="ignore" and "Manually protected item " or "Removed manual protection for item ")..id)
+    elseif command=="ignored" then
+        local ids={}
+        for id,enabled in pairs(db.ignoredItems) do
+            if enabled and type(id)=="number" then ids[#ids+1]=id end
+        end
+        table.sort(ids)
+        if #ids==0 then msg("No manually protected items.") end
+        for _,id in ipairs(ids) do
+            local name=LA.Safe(C_Item and C_Item.GetItemInfo or GetItemInfo,id)
+            msg(tostring(id).." "..(type(name)=="string" and name or ""))
+        end
     elseif command=="on" or command=="off" then
         db.enabled=command=="on"; changed()
     elseif command=="size" then

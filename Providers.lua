@@ -39,13 +39,13 @@ function LA.ReadMetadata(slot)
     if type(fn)~="function" then return nil end
     local ok,name,link,quality,level,required,itype,subtype,stack,equip,texture,copper,classID,subID,bindType=pcall(fn,slot.link)
     if not ok then return nil end
-    name,quality,copper,classID,bindType,equip=LA.Plain(name),LA.Plain(quality),LA.Plain(copper),LA.Plain(classID),LA.Plain(bindType),LA.Plain(equip)
+    name,quality,copper,classID,subID,bindType,equip=LA.Plain(name),LA.Plain(quality),LA.Plain(copper),LA.Plain(classID),LA.Plain(subID),LA.Plain(bindType),LA.Plain(equip)
     if type(name)~="string" or not LA.Finite(quality) or not LA.Finite(copper)
-        or not LA.Finite(classID) or not LA.Finite(bindType) or type(equip)~="string" then
+        or not LA.Finite(classID) or not LA.Finite(subID) or not LA.Finite(bindType) or type(equip)~="string" then
         LA.RequestItem(slot.id); return nil
     end
     if slot.id then requested[slot.id]=nil end
-    return {name=name,quality=quality,classID=classID,bindType=bindType,vendor=copper,equipLoc=equip,
+    return {name=name,quality=quality,classID=classID,subID=subID,bindType=bindType,vendor=copper,equipLoc=equip,
         bound=slot.bound,id=slot.id,link=slot.link}
 end
 function LA.KnowsDE()

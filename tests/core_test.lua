@@ -40,6 +40,20 @@ item.equipLoc="INVTYPE_RELIC";eq(LA.Choose(item,v,db,false),"vendor")
 db.ignoreRelics=true;eq(LA.Choose(item,v,db,false),nil)
 item.equipLoc="INVTYPE_TRINKET";db.ignoreTrinkets=false;eq(LA.Choose(item,v,db,false),"vendor")
 item.equipLoc="INVTYPE_BAG";eq(LA.Choose(item,v,db,false),"vendor")
+-- Both scope filters are independent of equippable-only and DE eligibility.
+item.equipLoc="INVTYPE_WEAPONMAINHAND";item.classID=2;item.subID=14
+for _,id in ipairs({2901,7005,12709,269716,287069,259229,260811,5956,6219,10498,6218}) do
+    item.id=id;eq(LA.Choose(item,v,db,false),nil)
+end
+item.id=999999;item.subID=20;eq(LA.Choose(item,v,db,false),nil)
+item.subID=15;eq(LA.Choose(item,v,db,false),"vendor")
+db.ignoredItems[item.id]=true;eq(LA.Choose(item,v,db,false),nil)
+db.ignoreProfessionTools=false;eq(LA.Choose(item,v,db,false),nil)
+db.ignoredItems[item.id]=nil;eq(LA.Choose(item,v,db,false),"vendor")
+item.id=2901;eq(LA.Choose(item,v,db,false),"vendor")
+eq(LA.ParseItemID(" 2901 "),2901)
+eq(LA.ParseItemID("|Hitem:7005:0|h[Skinning Knife]|h"),7005)
+eq(LA.ParseItemID("no"),nil);eq(LA.ParseItemID("0"),nil)
 db.enabled=false;eq(LA.Choose(item,v,db,false),nil)
 -- Shared visual, not shared valuation. Letters always distinguish D/S.
 local style,icon=LA.MarkerVisual("vendor",db)
@@ -54,4 +68,16 @@ db.letterMarkers=true
 local mode,letter=LA.MarkerVisual("salvager",db)
 eq(mode,"letter");eq(letter,"S")
 local _,d=LA.MarkerVisual("disenchant",db);eq(d,"D")
+-- Commands persist per-character ID protection independently of tool filter.
+assert(loadfile("Settings.lua"))("LootAdvisor",LA)
+local invalidations=0
+LA.Invalidate=function()invalidations=invalidations+1 end
+local originalPrint=print
+print=function()end
+LA.Command("ignore |Hitem:12345:0|h[Keep this]|h")
+eq(db.ignoredItems[12345],true);eq(invalidations,1)
+LA.Command("ignored")
+LA.Command("unignore 12345");eq(db.ignoredItems[12345],nil);eq(invalidations,2)
+LA.Command("ignore not-an-item");eq(invalidations,2)
+print=originalPrint
 print("core regression passed")
