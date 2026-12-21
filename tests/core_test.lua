@@ -12,7 +12,7 @@ eq(a,95);eq(b,95)
 eq(LA.ExpectedDE({outcome(11137,100,2,5)},function()end),nil)
 eq(LA.ExpectedDE({outcome(11137,80,2,5)},function()return 100 end),nil)
 eq(LA.ExpectedDE({outcome(11137,100,5,2)},function()return 100 end),nil)
-local item={bound=false,bindType=2,quality=2,classID=4,canDE=true}
+local item={bound=false,bindType=2,quality=2,classID=4,canDE=true,equipLoc="INVTYPE_HEAD"}
 local v={vendor=100,auction=500,disenchant=200,salvager=220}
 eq(LA.Choose(item,v,db,false),"auction")
 db.auction=false;eq(LA.Choose(item,v,db,false),"salvager")
@@ -30,5 +30,15 @@ item.bound=true;eq(LA.Choose(item,v,db,false),"salvager")
 item.canDE=false;eq(LA.Choose(item,v,db,false),"vendor")
 item.bound=nil;eq(LA.Choose(item,v,db,false),nil)
 item.bound=false;item.bindType=1;eq(LA.Choose(item,v,db,false),"vendor")
+-- Scope defaults and independent category filters.
+eq(db.equipmentOnly,true);eq(db.ignoreTrinkets,false);eq(db.ignoreRelics,false)
+item.equipLoc="";eq(LA.Choose(item,v,db,false),nil)
+db.equipmentOnly=false;eq(LA.Choose(item,v,db,false),"vendor")
+db.equipmentOnly=true
+item.equipLoc="INVTYPE_TRINKET";db.ignoreTrinkets=true;eq(LA.Choose(item,v,db,false),nil)
+item.equipLoc="INVTYPE_RELIC";eq(LA.Choose(item,v,db,false),"vendor")
+db.ignoreRelics=true;eq(LA.Choose(item,v,db,false),nil)
+item.equipLoc="INVTYPE_TRINKET";db.ignoreTrinkets=false;eq(LA.Choose(item,v,db,false),"vendor")
+item.equipLoc="INVTYPE_BAG";eq(LA.Choose(item,v,db,false),"vendor")
 db.enabled=false;eq(LA.Choose(item,v,db,false),nil)
 print("core regression passed")

@@ -62,3 +62,7 @@ scales and level gating), not guessed companion settings. If a future version
 adds an exclusion API, integrate it explicitly after confirming semantics.
 Custom bag integrations, minimum enchanting skill eligibility, and real-world
 auction sale risk are not yet implemented.
+
+## v0.1.1
+User confirmed V/A and Pawn-protected icons appear in Combined Backpack. The reagent bag was omitted by the bag ID restriction; include its enum ID (5 fallback on Forever) while excluding bank slots. Default to only equippable items by GetItemInfo equipLoc, independent of disenchant quality/class eligibility. Individual trinket/relic exclusions default off. Preserve existing settings, hide excluded slots before price queries, and invalidate caches on toggles. Test both on and off in-game; first separate-reagent-bag rendering still needs verification.
+Existing binding logic retained: bindType 1 never counts as transferable, even if a slot reports unbound. New explicit test checks BoP excludes auction, DE and Salvager when Disenchant is not known, and allows DE/S when it is known.

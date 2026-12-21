@@ -69,8 +69,11 @@ local function bagSlot(button)
     local bag=button.GetBagID and LA.Safe(button.GetBagID,button)
         or parent and parent.GetID and LA.Safe(parent.GetID,parent)
     local slot=LA.Safe(button.GetID,button)
-    -- Restrict to carried bags; never decorate bank, mail or merchant slots.
-    if not LA.Finite(bag) or bag%1~=0 or bag>(NUM_BAG_SLOTS or 4)
+    -- The Forever reagent bag is a separate carried container, not part of
+    -- NUM_BAG_SLOTS. Prefer its enum; reject bank and other containers.
+    local reagentBag=Enum and Enum.BagIndex and Enum.BagIndex.ReagentBag
+        or REAGENTBAG_CONTAINER or 5
+    if not LA.Finite(bag) or bag%1~=0 or (bag>(NUM_BAG_SLOTS or 4) and bag~=reagentBag)
         or not LA.Finite(slot) or slot<1 or slot%1~=0 then return end
     return bag,slot
 end

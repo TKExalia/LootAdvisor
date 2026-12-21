@@ -1,5 +1,5 @@
 local _, LA = ...
-LA.VERSION = "0.1.0"
+LA.VERSION = "0.1.1"
 LA.AUCTION_FACTOR = 0.95
 LA.SALVAGER_BONUS = 0.5
 LA.Order = {"vendor", "auction", "disenchant", "salvager"}
@@ -11,6 +11,7 @@ LA.Methods = {
 }
 local defaults = {
     enabled=true, auction=true, disenchant=true, salvager=true, protectPawn=true,
+    equipmentOnly=true, ignoreTrinkets=false, ignoreRelics=false,
     altDE=true, requireComplete=true, iconTooltip=false, size=42, minGain=0,
 }
 function LA.Settings()
@@ -67,6 +68,16 @@ function LA.ExpectedDE(outcomes, price)
     if math.abs(probability-100)>0.25 then return nil,nil,"Incomplete outcome probabilities" end
     return LA.Round(normal),LA.Round(boosted)
 end
+-- Equipped-slot filtering is separate from disenchant eligibility; white/grey
+-- equippable items, bags and other wearable items may still have resale value.
+function LA.InScope(item, settings)
+    local slot=item.equipLoc
+    if settings.equipmentOnly and (type(slot)~="string" or slot=="" or slot=="INVTYPE_NON_EQUIP_IGNORE") then return false end
+    if settings.ignoreTrinkets and slot=="INVTYPE_TRINKET" then return false end
+    if settings.ignoreRelics and slot=="INVTYPE_RELIC" then return false end
+    if (settings.ignoreTrinkets or settings.ignoreRelics) and type(slot)~="string" then return false end
+    return true
+end
 function LA.IsEquipment(item)
     return (item.classID==2 or item.classID==4) and
         (item.quality==2 or item.quality==3 or item.quality==4)
@@ -77,7 +88,7 @@ function LA.Transferable(item)
 end
 function LA.Choose(item, values, settings, pawn)
     if not settings.enabled or (settings.protectPawn and pawn~=false) then return nil end
-    if item.bound==nil or item.bindType==nil then return nil end
+    if not LA.InScope(item,settings) or item.bound==nil or item.bindType==nil then return nil end
     local allowed = {
         vendor=true,
         auction=settings.auction and LA.Transferable(item) and item.quality~=0,

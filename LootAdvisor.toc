@@ -2,7 +2,7 @@
 ## Title: LootAdvisor
 ## Notes: Inventory recommendations for vendor, auction, disenchant and Arcane Salvager.
 ## Author: TKExalia
-## Version: 0.1.0
+## Version: 0.1.1
 ## OptionalDeps: Pawn, PawnSpecIcons, Auctionator, DisenchantBuddy
 ## SavedVariablesPerCharacter: LootAdvisorDB
 Core.lua

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 — 2026-12-21
+
+- Default to recommendations for equippable items only; per-character opt-out.
+- Independently filter trinkets and relics by their equipment slot (default off).
+- Include the separate carried reagent bag, while excluding bank containers.
+- Regression tests cover new scopes, reagent-bag lifecycle, and BoP exclusion on non-enchanters (including transient unbound slot reports). Live verification pending.
+
 ## 0.1.0 — 2026-12-21
 
 - Initial standalone inventory recommendation addon for WoW Forever (16001).

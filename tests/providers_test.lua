@@ -4,9 +4,11 @@ assert(loadfile("Providers.lua"))("LootAdvisor",LA)
 local db=LA.Settings()
 local function eq(a,b) assert(a==b,tostring(a).." ~= "..tostring(b)) end
 local bound=false
+local equipLoc="INVTYPE_HEAD"
+local bindType=2
 local slotLink="|Hitem:8176::::::::|h[Nightscape Headband]|h"
 C_Container={GetContainerItemInfo=function()return {stackCount=1,itemID=8176,hyperlink=slotLink,isBound=bound}end}
-C_Item={GetItemInfo=function()return "Nightscape Headband",slotLink,2,41,36,"Armor","Leather",1,"INVTYPE_HEAD",1,100,4,1,2 end}
+C_Item={GetItemInfo=function()return "Nightscape Headband",slotLink,2,41,36,"Armor","Leather",1,equipLoc,1,100,4,1,bindType end}
 Auctionator={API={v1={GetAuctionPriceByItemLink=function(_,link)eq(link,slotLink);return 1000 end,GetAuctionPriceByItemID=function(_,id)eq(id,11137);return 100 end}}}
 DisenchantBuddy={API={v1={GetDisenchantResults=function(_,id)eq(id,8176);return {{itemId=11137,probability=100,minQuantity=2,maxQuantity=5}}end}}}
 IsSpellKnown=function()return false end
@@ -18,7 +20,14 @@ eq(value().values.salvager,380)
 db.auction=false;eq(value().method,"salvager")
 db.altDE=false;eq(value().method,"vendor")
 db.altDE=true;bound=true;eq(value().method,"vendor")
+-- BoP remains non-transferable even if a transient slot API reports unbound;
+-- a non-enchanter must never get an auction, DE or Salvager icon.
+bindType=1;bound=false;db.auction=true
+eq(value().method,"vendor");eq(value().values.auction,nil)
+eq(value().values.disenchant,nil);eq(value().values.salvager,nil)
 IsSpellKnown=function()return true end
+eq(value().method,"salvager");eq(value().values.auction,nil)
+bindType=2;bound=true
 eq(value().method,"salvager")
 db.auction=true;eq(value().values.auction,nil)
 bound=false
@@ -42,4 +51,12 @@ C_Item.IsBound=function(loc)eq(loc.slot,1);return false end
 eq(LA.ReadSlot(0,1).bound,false)
 C_Item.IsBound=function()return true end
 eq(LA.ReadSlot(0,1).bound,true)
+-- Out-of-scope items never reach Pawn or price providers.
+db.equipmentOnly=true
+equipLoc="";eq(value().excluded,true);eq(value().values,nil)
+db.equipmentOnly=false;eq(value().method,"vendor")
+equipLoc="INVTYPE_TRINKET";db.ignoreTrinkets=true;eq(value().excluded,true)
+equipLoc="INVTYPE_RELIC";eq(value().method,"vendor")
+db.ignoreRelics=true;eq(value().excluded,true)
+equipLoc="INVTYPE_HEAD";eq(value().method,"vendor")
 print("provider regression passed")

@@ -1,6 +1,9 @@
 local _, LA = ...
 local options={
     {"enabled","Show inventory recommendations"},
+    {"equipmentOnly","Only show icons on equippable items"},
+    {"ignoreTrinkets","Ignore trinkets"},
+    {"ignoreRelics","Ignore relics"},
     {"auction","Consider direct Auction House resale"},
     {"disenchant","Consider ordinary disenchanting"},
     {"salvager","Consider future Arcane Salvager disenchanting"},
@@ -17,7 +20,7 @@ end
 local function createSettings()
     if settingsFrame then return settingsFrame end
     local f=CreateFrame("Frame","LootAdvisorSettings",UIParent,"BasicFrameTemplateWithInset")
-    f:SetSize(450,390)
+    f:SetSize(450,480)
     f:SetPoint("CENTER")
     f:SetFrameStrata("DIALOG")
     f:SetMovable(true)
@@ -40,12 +43,12 @@ local function createSettings()
         boxes[key]=box
     end
     local note=f:CreateFontString(nil,"OVERLAY","GameFontNormalSmall")
-    note:SetPoint("TOPLEFT",23,-280)
+    note:SetPoint("TOPLEFT",23,-32-#options*30)
     note:SetWidth(398)
     note:SetJustifyH("LEFT")
     note:SetText("V Vendor   A Auction   D Disenchant   S Salvager\nNet estimates after 5% AH cut. S can recommend saving gear for later.\nDisabling Auction resale still uses AH material prices.")
     local help=f:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")
-    help:SetPoint("TOPLEFT",23,-342)
+    help:SetPoint("TOPLEFT",23,-94-#options*30)
     help:SetText("/la size 25-48   |   /la gain <silver>   |   /la status")
     f:SetScript("OnShow",function()
         local db=LA.Settings()
@@ -68,6 +71,9 @@ function LA.Command(input)
         msg("Icons "..(db.enabled and "on" or "off").." | AH "..(db.auction and "on" or "off")
             .." | DE "..(db.disenchant and "on" or "off").." | S "..(db.salvager and "on" or "off")
             .." | Pawn protection "..(db.protectPawn and "on" or "off"))
+        msg("Equippable only "..(db.equipmentOnly and "on" or "off")
+            .." | Ignore trinkets "..(db.ignoreTrinkets and "on" or "off")
+            .." | Ignore relics "..(db.ignoreRelics and "on" or "off"))
     elseif command=="on" or command=="off" then
         db.enabled=command=="on"; changed()
     elseif command=="size" then

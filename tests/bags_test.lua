@@ -45,15 +45,17 @@ function InCombatLockdown()return fighting end
 function IsLoggedIn()return true end
 SlashCmdList={}
 NUM_BAG_SLOTS=4
-ContainerFrame1=new();ContainerFrame1.id=0;ContainerFrame1.name="ContainerFrame1";ContainerFrame1.size=3
-local first,second,bank=new(ContainerFrame1),new(ContainerFrame1),new(ContainerFrame1)
-first.id=1;second.id=2;bank.id=3
-function bank:GetBagID()return 5 end
-ContainerFrame1Item1=first;ContainerFrame1Item2=second;ContainerFrame1Item3=bank
+ContainerFrame1=new();ContainerFrame1.id=0;ContainerFrame1.name="ContainerFrame1";ContainerFrame1.size=4
+local first,second,reagent,bank=new(ContainerFrame1),new(ContainerFrame1),new(ContainerFrame1),new(ContainerFrame1)
+first.id=1;second.id=2;reagent.id=1;bank.id=3
+Enum={BagIndex={ReagentBag=5}}
+function reagent:GetBagID()return 5 end
+function bank:GetBagID()return 6 end
+ContainerFrame1Item1=first;ContainerFrame1Item2=second;ContainerFrame1Item3=reagent;ContainerFrame1Item4=bank
 local inventory={[1]={link="a",bound=false},[2]={link="a",bound=true},[3]={link="b",bound=false}}
 function LA.ReadSlot(bag,slot)
-    assert(bag==0,"bank slot should not be read")
-    local i=inventory[slot]
+    assert(bag==0 or bag==5,"bank slot should not be read")
+    local i=bag==5 and {link="reagent",bound=false} or inventory[slot]
     if i then return {link=i.link,bound=i.bound,bag=bag,slot=slot} end
 end
 local protected=false
@@ -61,6 +63,7 @@ local later=false
 local calls=0
 function LA.Evaluate(slot)
     calls=calls+1
+    if slot.link=="reagent" and LA.Settings().equipmentOnly then return {excluded=true} end
     if later then return nil,true end
     if protected then return {protected=true} end
     return {method=slot.bound and "vendor" or "auction",item={},values={}}
@@ -78,7 +81,12 @@ flush()
 assert(marker(first).label.text=="A" and marker(first).visible)
 assert(marker(second).label.text=="V" and marker(second).visible)
 assert(not marker(bank))
-assert(calls==2,"distinct binding needs distinct cached valuations")
+assert(not marker(reagent))
+assert(calls==3,"distinct binding needs distinct cached valuations")
+LA.Settings().equipmentOnly=false;LA.Invalidate();flush()
+assert(marker(reagent).visible and not marker(bank))
+LA.Settings().equipmentOnly=true;LA.Invalidate();flush()
+assert(not marker(reagent).visible)
 inventory[1]=nil;fire("BAG_UPDATE_DELAYED")
 assert(not marker(first).visible and marker(second).visible)
 inventory[1]={link="b",bound=false};fire("BAG_UPDATE_DELAYED")

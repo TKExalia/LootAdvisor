@@ -31,6 +31,8 @@ Optional integrations:
 
 Type `/la` for the per-character settings panel.
 
+- Equippable items only (default on); disable to include materials and consumables, including the reagent bag.
+- Independently ignore trinkets or relics (both default off).
 - Toggle direct Auction House resale without disabling auction prices for materials.
 - Independently allow ordinary disenchanting and saving for Salvager.
 - Protect Pawn upgrades; unresolved Pawn results hide the icon.
@@ -63,7 +65,7 @@ spell knowledge, not per-item enchanting skill requirements.
 
 ## Scope and status
 
-v0.1.0 targets the stock WoW Forever bags (including Combined Backpack).
+v0.1.1 targets the stock WoW Forever bags (including Combined Backpack and the separate reagent bag).
 Custom bag replacements and actual client API/tooltip compatibility require
 live testing. The additive Salvager model is supported by community measurements
 and is not an assertion about the exact server implementation. LootAdvisor
