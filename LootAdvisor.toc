@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: LootAdvisor
+## Notes: Inventory recommendations for vendor, auction, disenchant and Arcane Salvager.
+## Author: TKExalia
+## Version: 0.1.0
+## OptionalDeps: Pawn, PawnSpecIcons, Auctionator, DisenchantBuddy
+## SavedVariablesPerCharacter: LootAdvisorDB
+Core.lua
+Providers.lua
+Settings.lua
+Bags.lua

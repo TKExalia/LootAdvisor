@@ -1,0 +1,13 @@
+name: Lua regression tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - run: |
+          lua5.1 tests/syntax_test.lua
+          lua5.1 tests/core_test.lua
+          lua5.1 tests/providers_test.lua
+          lua5.1 tests/bags_test.lua
