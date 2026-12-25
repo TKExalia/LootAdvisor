@@ -1,5 +1,5 @@
 local _, LA = ...
-LA.VERSION = "0.1.4"
+LA.VERSION = "0.1.5"
 LA.AUCTION_FACTOR = 0.95
 LA.SALVAGER_BONUS = 0.5
 LA.Order = {"vendor", "auction", "disenchant", "salvager"}
@@ -11,7 +11,7 @@ LA.Methods = {
 }
 local defaults = {
     enabled=true, auction=true, disenchant=true, salvager=true, protectPawn=true,
-    equipmentOnly=true, ignoreTrinkets=false, ignoreRelics=false, ignoreProfessionTools=true,
+    equipmentOnly=true, ignoreContainers=true, ignoreTrinkets=false, ignoreRelics=false, ignoreProfessionTools=true,
     letterMarkers=false, distinctSalvagerIcon=false,
     altDE=true, requireComplete=true, iconTooltip=false, size=42, minGain=0,
 }
@@ -110,12 +110,19 @@ function LA.ParseItemID(value)
     local id=tonumber(value:match("^%s*(%d+)%s*$") or value:match("item:(%d+)"))
     if LA.Finite(id) and id>=1 and id<=2147483647 and id%1==0 then return id end
 end
--- Equipped-slot filtering is separate from disenchant eligibility; white/grey
--- equippable items, bags and other wearable items may still have resale value.
+-- Item class catches regular/profession bags and quivers (including ammo pouches).
+-- Equip location also covers clients reporting a reagent-bag slot separately.
+function LA.IsContainer(item)
+    local slot=item.equipLoc
+    return item.classID==1 or item.classID==11 or slot=="INVTYPE_BAG"
+        or slot=="INVTYPE_QUIVER" or slot=="INVTYPE_REAGENTBAG" or slot=="INVTYPE_REAGENT_BAG"
+end
+-- Equipped-slot filtering is independent of category exclusions and DE eligibility.
 function LA.InScope(item, settings)
     local slot=item.equipLoc
     if item.id and settings.ignoredItems and settings.ignoredItems[item.id] then return false end
     if settings.ignoreProfessionTools and LA.IsProfessionTool(item) then return false end
+    if settings.ignoreContainers and LA.IsContainer(item) then return false end
     if settings.equipmentOnly and (type(slot)~="string" or slot=="" or slot=="INVTYPE_NON_EQUIP_IGNORE") then return false end
     if settings.ignoreTrinkets and slot=="INVTYPE_TRINKET" then return false end
     if settings.ignoreRelics and slot=="INVTYPE_RELIC" then return false end

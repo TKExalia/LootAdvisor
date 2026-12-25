@@ -31,7 +31,7 @@ item.canDE=false;eq(LA.Choose(item,v,db,false),"vendor")
 item.bound=nil;eq(LA.Choose(item,v,db,false),nil)
 item.bound=false;item.bindType=1;eq(LA.Choose(item,v,db,false),"vendor")
 -- Scope defaults and independent category filters.
-eq(db.equipmentOnly,true);eq(db.ignoreTrinkets,false);eq(db.ignoreRelics,false)
+eq(db.equipmentOnly,true);eq(db.ignoreTrinkets,false);eq(db.ignoreRelics,false);eq(db.ignoreContainers,true)
 item.equipLoc="";eq(LA.Choose(item,v,db,false),nil)
 db.equipmentOnly=false;eq(LA.Choose(item,v,db,false),"vendor")
 db.equipmentOnly=true
@@ -39,8 +39,26 @@ item.equipLoc="INVTYPE_TRINKET";db.ignoreTrinkets=true;eq(LA.Choose(item,v,db,fa
 item.equipLoc="INVTYPE_RELIC";eq(LA.Choose(item,v,db,false),"vendor")
 db.ignoreRelics=true;eq(LA.Choose(item,v,db,false),nil)
 item.equipLoc="INVTYPE_TRINKET";db.ignoreTrinkets=false;eq(LA.Choose(item,v,db,false),"vendor")
-item.equipLoc="INVTYPE_BAG";eq(LA.Choose(item,v,db,false),"vendor")
--- Both scope filters are independent of equippable-only and DE eligibility.
+-- Storage bags are excluded by either item class or equip location.
+for _,slot in ipairs({"INVTYPE_BAG","INVTYPE_QUIVER","INVTYPE_REAGENTBAG","INVTYPE_REAGENT_BAG"}) do
+    item.equipLoc=slot
+    eq(LA.Choose(item,v,db,false),nil)
+    db.ignoreContainers=false;eq(LA.Choose(item,v,db,false),"vendor")
+    db.ignoreContainers=true
+end
+db.equipmentOnly=false
+item.equipLoc=""
+for _,class in ipairs({1,11}) do
+    item.classID=class
+    eq(LA.Choose(item,v,db,false),nil)
+    db.ignoreContainers=false;eq(LA.Choose(item,v,db,false),"vendor")
+    eq(LA.Settings().ignoreContainers,false)
+    db.ignoreContainers=true
+end
+item.classID=15;eq(LA.Choose(item,v,db,false),"vendor")
+item.classID=4;db.equipmentOnly=true
+item.equipLoc="INVTYPE_HEAD";eq(LA.Choose(item,v,db,false),"vendor")
+-- Other scope filters are independent of equippable-only and DE eligibility.
 item.equipLoc="INVTYPE_WEAPONMAINHAND";item.classID=2;item.subID=14
 for _,id in ipairs({2901,7005,12709,269716,287069,259229,260811,5956,6219,10498,6218}) do
     item.id=id;eq(LA.Choose(item,v,db,false),nil)

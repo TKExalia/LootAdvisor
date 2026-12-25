@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5 — 2026-12-25
+
+- Default-on, per-character exclusion for bag items, profession/reagent bags, quivers and ammo pouches. Items stored inside bags remain eligible for recommendations.
+- Add an independent container toggle to `/la` and status output. Exclude these items before pricing or Pawn queries; automated regression coverage added. Live testing pending.
+
 ## 0.1.4 — 2026-12-21
 
 - Protect two-handed weapons identified as upgrades by PawnSpecIcons 0.2.3’s optional cross-weapon comparison, even if Pawn’s own arrow is absent.

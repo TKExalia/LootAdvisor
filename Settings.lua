@@ -4,6 +4,7 @@ local options={
     {"letterMarkers","Use letters instead of game icons"},
     {"distinctSalvagerIcon","Use a separate Arcane Salvager game icon"},
     {"equipmentOnly","Only show icons on equippable items"},
+    {"ignoreContainers","Ignore bags and storage containers"},
     {"ignoreTrinkets","Ignore trinkets"},
     {"ignoreRelics","Ignore relics"},
     {"ignoreProfessionTools","Ignore profession tools (picks, knives, poles, etc.)"},
@@ -76,6 +77,7 @@ function LA.Command(input)
             .." | Pawn protection "..(db.protectPawn and "on" or "off")
             .." | 2H companion "..(PawnSpecIconsAPI and PawnSpecIconsAPI.version==1 and "available" or "unavailable"))
         msg("Equippable only "..(db.equipmentOnly and "on" or "off")
+            .." | Ignore containers "..(db.ignoreContainers and "on" or "off")
             .." | Ignore trinkets "..(db.ignoreTrinkets and "on" or "off")
             .." | Ignore relics "..(db.ignoreRelics and "on" or "off")
             .." | Profession tools "..(db.ignoreProfessionTools and "protected" or "included"))

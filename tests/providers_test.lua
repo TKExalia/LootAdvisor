@@ -73,6 +73,23 @@ equipLoc="INVTYPE_TRINKET";db.ignoreTrinkets=true;eq(value().excluded,true)
 equipLoc="INVTYPE_RELIC";eq(value().method,"vendor")
 db.ignoreRelics=true;eq(value().excluded,true)
 equipLoc="INVTYPE_HEAD";eq(value().method,"vendor")
+-- Storage container exclusions do not query pricing or Pawn, even with
+-- the equippable-only restriction disabled.
+db.equipmentOnly=false
+local calls=0
+Auctionator.API.v1.GetAuctionPriceByItemLink=function()calls=calls+1;return 1000 end
+PawnShouldItemLinkHaveUpgradeArrow=function()calls=calls+1;return false end
+DisenchantBuddy.API.v1.GetDisenchantResults=function()calls=calls+1;return nil end
+C_Item.IsBound=function()return false end
+for _,class in ipairs({1,11}) do
+    classID=class;equipLoc=""
+    eq(value().excluded,true);eq(value().values,nil)
+end
+classID=4;equipLoc="INVTYPE_BAG"
+eq(value().excluded,true);eq(value().values,nil);eq(calls,0)
+db.ignoreContainers=false
+eq(value().method,"vendor");assert(calls>0)
+db.ignoreContainers=true
 -- Confirm exclusions are applied before calling pricing or Pawn.
 db.equipmentOnly=false;db.ignoreProfessionTools=true
 itemID=2901;classID=2;subID=14;equipLoc="INVTYPE_WEAPONMAINHAND"

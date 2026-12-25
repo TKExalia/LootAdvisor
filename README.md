@@ -33,7 +33,8 @@ Optional integrations:
 Type `/la` for the per-character settings panel.
 
 - Optional color-coded letters instead of native game icons; optionally distinguish the Salvager icon.
-- Equippable items only (default on); disable to include materials and consumables, including the reagent bag.
+- Equippable items only (default on); disable to include materials and consumables, including items stored in the reagent bag.
+- Ignore bags and storage containers (default on), including profession/reagent bags and quivers. This excludes the bag items themselves, not items stored inside them.
 - Independently ignore trinkets or relics (both default off).
 - Ignore known profession tools by default (mining and skinning tools, fishing poles and common crafting tools).
 - Manually protect additional item IDs with `/la ignore <item link or ID>`. Use `/la unignore <item>` to remove a manual exception and `/la ignored` to list them. All copies of the item ID are protected on that character.
@@ -69,7 +70,7 @@ spell knowledge, not per-item enchanting skill requirements.
 
 ## Scope and status
 
-v0.1.4 targets the stock WoW Forever bags (including Combined Backpack and the separate reagent bag).
+v0.1.5 targets the stock WoW Forever bags (including Combined Backpack and the separate reagent bag).
 Custom bag replacements and actual client API/tooltip compatibility require
 live testing. The additive Salvager model is supported by community measurements
 and is not an assertion about the exact server implementation. LootAdvisor

@@ -75,3 +75,7 @@ Known profession tools are excluded by stable item IDs and fishing pole weapon s
 ## v0.1.4
 
 PawnSpecIcons 0.2.3 offers an opt-in/out cross-weapon comparison enabled by default. Keep the native Pawn arrow predicate as the first protection gate. If it returns false, consult the version-1 PawnSpecIconsAPI.GetCrossWeaponUpgrades; nonempty results protect the item, empty results permit normal valuation, and nil/error results defer. Without the compatible API, keep the original behavior. Subscribe once to RegisterForUpdates so /psi weapons on/off refreshes both addons; equipment changes and Pawn refreshes are already observed. Check actual 1H/shield plus 2H upgrades in-game before using disposal recommendations on those items.
+
+## v0.1.5
+
+Exclude storage container items by class ID (1 Container, 11 Quiver) and bag equip locations. Default on for existing and new characters, with an independent `/la` checkbox. This is item-level filtering, not filtering by the containing bag ID: contents of ordinary and reagent bags remain eligible. Verify an unequipped bag, profession bag, quiver or ammo pouch, and ordinary loot in-game; toggling off restores the previous behavior subject to the other scope filters.
