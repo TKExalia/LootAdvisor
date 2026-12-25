@@ -26,7 +26,7 @@ or extract the release ZIP into AddOns. The folder must directly contain
 Optional integrations:
 - Auctionator: item-link-specific resale quotes and item-ID material quotes.
 - Disenchant Buddy: normal disenchant outcomes; no bundled or duplicated loot table.
-- Pawn: suppress disposal icons on its upgrades by default. PawnSpecIcons 0.2.3 or newer also protects independently detected two-handed upgrades against your currently equipped one-hand/off-hand gear. PawnSpecIcons is optional; LootAdvisor does not modify its settings.
+- Pawn: suppress disposal icons on its upgrades by default. PawnSpecIcons 0.2.3 or newer also protects independently detected two-handed upgrades against your currently equipped one-hand/off-hand gear. PawnSpecIcons is optional; LootAdvisor does not modify its settings. On verified Pawn 2.14.12 stock bags, reuse the native arrow result to avoid consuming Pawn's shared evaluation budget twice; wait for unresolved slots and use the public predicate on other versions/configurations.
 
 ## Settings
 
@@ -70,7 +70,7 @@ spell knowledge, not per-item enchanting skill requirements.
 
 ## Scope and status
 
-v0.1.5 targets the stock WoW Forever bags (including Combined Backpack and the separate reagent bag).
+v0.1.6 targets the stock WoW Forever bags (including Combined Backpack and the separate reagent bag).
 Custom bag replacements and actual client API/tooltip compatibility require
 live testing. The additive Salvager model is supported by community measurements
 and is not an assertion about the exact server implementation. LootAdvisor

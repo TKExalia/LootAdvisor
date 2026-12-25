@@ -67,8 +67,12 @@ end
 local protected=false
 local later=false
 local calls=0
-function LA.Evaluate(slot)
+local hints={}
+function LA.Evaluate(slot,settings,hint)
     calls=calls+1
+    hints[slot.link]=hint
+    if hint=="pending" then return nil,true end
+    if hint==true then return {protected=true} end
     if slot.link=="reagent" and LA.Settings().equipmentOnly then return {excluded=true} end
     if later then return nil,true end
     if protected then return {protected=true} end
@@ -119,4 +123,20 @@ fighting=false;fire("PLAYER_REGEN_ENABLED");assert(marker(first).visible)
 later=true;fire("PLAYER_EQUIPMENT_CHANGED");assert(not marker(first).visible)
 later=false;fire("GET_ITEM_INFO_RECEIVED",1);assert(marker(first).visible)
 LA.Settings().enabled=false;LA.Invalidate();flush();assert(not marker(first).visible)
-print("bag lifecycle regression passed")
+-- The verified stock cache avoids calling Pawn while respecting pending
+-- and positive results. Unknown versions retain the normal provider path.
+LA.Settings().enabled=true
+PawnBags={IsEnabled=function()return true end,RefreshAll=function()end}
+C_AddOns={GetAddOnMetadata=function()return "2.14.12" end}
+first.UpgradeIcon=new(first);second.UpgradeIcon=new(second)
+first.PawnLastCheckedItemLink="old";first.PawnLastCheckedRefresh=1
+second.PawnLastCheckedItemLink="a";second.PawnLastCheckedRefresh=2
+LA.Invalidate();flush()
+assert(hints.b=="pending" and hints.a==true and not marker(first).visible and not marker(second).visible)
+first.PawnLastCheckedItemLink="b";first.PawnLastCheckedRefresh=2;first.UpgradeIcon:Hide()
+fire("GET_ITEM_INFO_RECEIVED",1)
+assert(hints.b==false and marker(first).visible and not marker(second).visible)
+C_AddOns.GetAddOnMetadata=function()return "unknown" end
+LA.Invalidate();flush()
+assert(hints.b==nil and hints.a==nil and marker(first).visible and marker(second).visible)
+print("bag lifecycle and native arrow reuse regression passed")

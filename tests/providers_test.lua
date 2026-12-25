@@ -41,9 +41,17 @@ PawnShouldItemLinkHaveUpgradeArrow=function()return nil end
 eq(value(),nil)
 PawnShouldItemLinkHaveUpgradeArrow=function()return false end
 eq(value().method,"auction")
+-- Confirmed stock hints bypass the predicate; pending is not a negative.
+local nativeCalls=0
+PawnShouldItemLinkHaveUpgradeArrow=function()nativeCalls=nativeCalls+1;return false end
+local function hinted(hint) return LA.Evaluate(LA.ReadSlot(0,1),db,hint) end
+eq(hinted(true).protected,true)
+eq(hinted("pending"),nil)
+eq(hinted(false).method,"auction")
+eq(nativeCalls,0)
 -- The companion's independently scored 2H upgrades suppress disposal.
 PawnSpecIconsAPI={version=1,GetCrossWeaponUpgrades=function(link)eq(link,slotLink);return {{name="Arms"}} end}
-eq(value().protected,true)
+eq(value().protected,true);eq(hinted(false).protected,true)
 PawnSpecIconsAPI.GetCrossWeaponUpgrades=function()return nil end
 eq(value(),nil)
 PawnSpecIconsAPI.GetCrossWeaponUpgrades=function()error("pending score")end

@@ -79,3 +79,7 @@ PawnSpecIcons 0.2.3 offers an opt-in/out cross-weapon comparison enabled by defa
 ## v0.1.5
 
 Exclude storage container items by class ID (1 Container, 11 Quiver) and bag equip locations. Default on for existing and new characters, with an independent `/la` checkbox. This is item-level filtering, not filtering by the containing bag ID: contents of ordinary and reagent bags remain eligible. Verify an unequipped bag, profession bag, quiver or ammo pouch, and ordinary loot in-game; toggling off restores the previous behavior subject to the other scope filters.
+
+## v0.1.6 native arrow result reuse
+
+When the verified Pawn 2.14.12 stock bag advisor is enabled, read its slot cache stamp, exact link and native UpgradeIcon visibility instead of calling the shared budgeted predicate again. Unknown/mismatched results are pending and never permit disposal; known negatives still consult the optional PawnSpecIcons cross-weapon API. No Pawn state is written. Other versions, disabled native bag advisor or absent native icons retain public-predicate fallback. Validate cold bag refresh latency with both companion addons installed; no change to Pawn's own time budget or valuation math.

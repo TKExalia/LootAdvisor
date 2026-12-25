@@ -91,7 +91,7 @@ function LA.MaterialQuote(id)
     end
     return validQuote(LA.Safe(api.GetAuctionPriceByItemLink,"LootAdvisor","item:"..id))
 end
-function LA.PawnUpgrade(link, isGear)
+function LA.PawnUpgrade(link, isGear, nativeEligible)
     if not isGear then return false end
     local loaded=(C_AddOns and LA.Safe(C_AddOns.IsAddOnLoaded,"Pawn")) or
         type(PawnIsReady)=="function"
@@ -99,8 +99,12 @@ function LA.PawnUpgrade(link, isGear)
     -- Fail closed until Pawn has evaluated the exact link. Never score items
     -- independently or mutate Pawn/PawnSpecIcons saved variables.
     if LA.Safe(PawnIsReady)~=true then return nil end
-    if type(PawnShouldItemLinkHaveUpgradeArrow)~="function" then return nil end
-    local arrow=LA.Safe(PawnShouldItemLinkHaveUpgradeArrow,link,true)
+    if nativeEligible=="pending" then return nil end
+    local arrow=nativeEligible
+    if type(arrow)~="boolean" then
+        if type(PawnShouldItemLinkHaveUpgradeArrow)~="function" then return nil end
+        arrow=LA.Safe(PawnShouldItemLinkHaveUpgradeArrow,link,true)
+    end
     if type(arrow)~="boolean" then return nil end
     if arrow then return true end
     -- The optional companion can identify an additional 2H upgrade that
@@ -113,13 +117,13 @@ function LA.PawnUpgrade(link, isGear)
     end
     return false
 end
-function LA.Evaluate(slot, settings)
+function LA.Evaluate(slot, settings, nativeEligible)
     local item=LA.ReadMetadata(slot)
     if not item or item.bound==nil then return nil,true end
     if not LA.InScope(item,settings) then return {item=item,excluded=true} end
     local gear=LA.IsEquipment(item)
     local pawn=false
-    if settings.protectPawn then pawn=LA.PawnUpgrade(item.link,item.classID==2 or item.classID==4) end
+    if settings.protectPawn then pawn=LA.PawnUpgrade(item.link,item.classID==2 or item.classID==4,nativeEligible) end
     if pawn==nil then return nil,true end
     if pawn then return {item=item,protected=true} end
     item.canDE=gear and (LA.KnowsDE() or (settings.altDE and LA.Transferable(item)))

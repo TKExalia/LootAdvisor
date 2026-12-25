@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6 — 2026-12-25
+
+- Reuse confirmed native Pawn 2.14.12 stock bag arrow results to reduce shared query contention. Defer disposal while the native slot is pending or mismatched and preserve the cross-weapon protection gate. Fall back to the public query for other configurations. Live timing pending.
+
 ## 0.1.5 — 2026-12-25
 
 - Default-on, per-character exclusion for bag items, profession/reagent bags, quivers and ammo pouches. Items stored inside bags remain eligible for recommendations.

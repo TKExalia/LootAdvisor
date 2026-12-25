@@ -102,6 +102,29 @@ local function hookFrame(frame)
     frame:HookScript("OnHide",request)
     if type(frame.UpdateItems)=="function" then hooksecurefunc(frame,"UpdateItems",request) end
 end
+-- Read-only bridge for the verified Pawn 2.14.12 stock bag implementation.
+-- A nil cache stamp or a different hyperlink means Pawn has not finished;
+-- the displayed arrow alone can still belong to the previous item.
+local function stockPawnAdvisor()
+    if PawnIsAThirdPartyBagRegistered or not PawnBags
+        or type(PawnBags.IsEnabled) ~= "function" then return false end
+    local ok, enabled = pcall(PawnBags.IsEnabled, PawnBags)
+    if not ok or not enabled then return false end
+    local metadata = C_AddOns and C_AddOns.GetAddOnMetadata or GetAddOnMetadata
+    if type(metadata) ~= "function" then return false end
+    local found, version = pcall(metadata, "Pawn", "Version")
+    return found and version == "2.14.12"
+end
+
+local function nativeArrow(button, link, stock)
+    local icon = button.UpgradeIcon
+    if not stock or not icon or type(icon.IsShown) ~= "function" then return nil end
+    if button.PawnLastCheckedItemLink ~= link or type(button.PawnLastCheckedRefresh) ~= "number" then
+        return "pending"
+    end
+    return not not icon:IsShown()
+end
+
 local function slotKey(slot)
     return slot.link.."|"..tostring(slot.bound)
 end
@@ -109,6 +132,7 @@ scan=function()
     if combat() or not LA.Settings().enabled then clearAll(); return false end
     local visited,slots,waiting,unique,active={},{},{},{},{}
     local pending=false
+    local stock=stockPawnAdvisor()
     local function visit(button)
         if visited[button] then return end
         visited[button]=true
@@ -123,9 +147,16 @@ scan=function()
         local key=slotKey(slot)
         active[key]=true
         slots[#slots+1]={button=button,key=key,slot=slot}
-        if cache[key]==nil and not unique[key] then
-            unique[key]=true
-            waiting[#waiting+1]={key=key,slot=slot}
+        if cache[key]==nil then
+            local native=nativeArrow(button,slot.link,stock)
+            local row=unique[key]
+            if not row then
+                row={key=key,slot=slot,native=native}
+                unique[key]=row
+                waiting[#waiting+1]=row
+            elseif type(native)=="boolean" and row.native~=true then
+                row.native=native
+            end
         end
     end
     eachFrame(function(frame) hookFrame(frame); eachButton(frame,visit) end)
@@ -140,7 +171,7 @@ scan=function()
     for i=1,math.min(#waiting,PER_PASS) do
         local row=waiting[i]
         serial=serial+1; attempts[row.key]=serial
-        local result=LA.Evaluate(row.slot,settings)
+        local result=LA.Evaluate(row.slot,settings,row.native)
         if result then cache[row.key]=result end
     end
     for _,row in ipairs(slots) do

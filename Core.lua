@@ -1,5 +1,5 @@
 local _, LA = ...
-LA.VERSION = "0.1.5"
+LA.VERSION = "0.1.6"
 LA.AUCTION_FACTOR = 0.95
 LA.SALVAGER_BONUS = 0.5
 LA.Order = {"vendor", "auction", "disenchant", "salvager"}
