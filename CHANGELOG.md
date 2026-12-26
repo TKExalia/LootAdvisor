@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.7 — 2026-12-26
+
+- Add independent per-character ignore filters for Common (white) and Poor (grey) items. Both default off to preserve recommendations for leveling characters.
+- Exclude selected qualities before consulting Pawn or pricing providers; refresh icons when the options change. Does not alter Pawn or PawnSpecIcons. Regression coverage added; live UI verification pending.
+
 ## 0.1.6 — 2026-12-25
 
 - Reuse confirmed native Pawn 2.14.12 stock bag arrow results to reduce shared query contention. Defer disposal while the native slot is pending or mismatched and preserve the cross-weapon protection gate. Fall back to the public query for other configurations. Live timing pending.

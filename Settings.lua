@@ -5,6 +5,8 @@ local options={
     {"distinctSalvagerIcon","Use a separate Arcane Salvager game icon"},
     {"equipmentOnly","Only show icons on equippable items"},
     {"ignoreContainers","Ignore bags and storage containers"},
+    {"ignoreCommon","Ignore white (Common) items"},
+    {"ignorePoor","Ignore grey (Poor) items"},
     {"ignoreTrinkets","Ignore trinkets"},
     {"ignoreRelics","Ignore relics"},
     {"ignoreProfessionTools","Ignore profession tools (picks, knives, poles, etc.)"},
@@ -81,6 +83,8 @@ function LA.Command(input)
             .." | Ignore trinkets "..(db.ignoreTrinkets and "on" or "off")
             .." | Ignore relics "..(db.ignoreRelics and "on" or "off")
             .." | Profession tools "..(db.ignoreProfessionTools and "protected" or "included"))
+        msg("Ignore white items "..(db.ignoreCommon and "on" or "off")
+            .." | Ignore grey items "..(db.ignorePoor and "on" or "off"))
         msg("Marker style "..(db.letterMarkers and "letters" or "game icons")
             .." | Distinct Salvager icon "..(db.distinctSalvagerIcon and "on" or "off"))
     elseif command=="ignore" or command=="unignore" then

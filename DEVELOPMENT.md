@@ -83,3 +83,7 @@ Exclude storage container items by class ID (1 Container, 11 Quiver) and bag equ
 ## v0.1.6 native arrow result reuse
 
 When the verified Pawn 2.14.12 stock bag advisor is enabled, read its slot cache stamp, exact link and native UpgradeIcon visibility instead of calling the shared budgeted predicate again. Unknown/mismatched results are pending and never permit disposal; known negatives still consult the optional PawnSpecIcons cross-weapon API. No Pawn state is written. Other versions, disabled native bag advisor or absent native icons retain public-predicate fallback. Validate cold bag refresh latency with both companion addons installed; no change to Pawn's own time budget or valuation math.
+
+## v0.1.7 item quality filters
+
+Add independent opt-in per-character Common (1) and Poor (0) exclusions in `/la`. Keep both defaults false for leveling characters and existing saved variables. Apply these exact-quality filters in InScope before Pawn/price providers and independently of the equipment-only option. Regular green and higher-quality items remain eligible; no change to other addons or valuation. Verify both checkboxes, status text, immediate icon refresh, and settings persistence.

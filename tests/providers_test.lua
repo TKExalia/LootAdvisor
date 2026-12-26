@@ -7,11 +7,12 @@ local bound=false
 local equipLoc="INVTYPE_HEAD"
 local subID=1
 local classID=4
+local quality=2
 local itemID=8176
 local bindType=2
 local slotLink="|Hitem:8176::::::::|h[Nightscape Headband]|h"
 C_Container={GetContainerItemInfo=function()return {stackCount=1,itemID=itemID,hyperlink=slotLink,isBound=bound}end}
-C_Item={GetItemInfo=function()return "Nightscape Headband",slotLink,2,41,36,"Armor","Leather",1,equipLoc,1,100,classID,subID,bindType end}
+C_Item={GetItemInfo=function()return "Nightscape Headband",slotLink,quality,41,36,"Armor","Leather",1,equipLoc,1,100,classID,subID,bindType end}
 Auctionator={API={v1={GetAuctionPriceByItemLink=function(_,link)eq(link,slotLink);return 1000 end,GetAuctionPriceByItemID=function(_,id)eq(id,11137);return 100 end}}}
 DisenchantBuddy={API={v1={GetDisenchantResults=function(_,id)eq(id,8176);return {{itemId=11137,probability=100,minQuantity=2,maxQuantity=5}}end}}}
 IsSpellKnown=function()return false end
@@ -98,6 +99,19 @@ eq(value().excluded,true);eq(value().values,nil);eq(calls,0)
 db.ignoreContainers=false
 eq(value().method,"vendor");assert(calls>0)
 db.ignoreContainers=true
+-- Opt-in quality exclusion bypasses pricing and Pawn while preserving
+-- the other low quality and ordinary green gear.
+classID=4;equipLoc="INVTYPE_HEAD"
+for _,case in ipairs({{1,"ignoreCommon"},{0,"ignorePoor"}}) do
+    quality=case[1];local key=case[2]
+    db[key]=true;calls=0
+    eq(value().excluded,true);eq(value().values,nil);eq(calls,0)
+    db[key]=false
+    eq(value().method,"vendor");assert(calls>0)
+end
+db.ignoreCommon=true;db.ignorePoor=true;quality=2
+eq(value().method,"vendor")
+db.ignoreCommon=false;db.ignorePoor=false
 -- Confirm exclusions are applied before calling pricing or Pawn.
 db.equipmentOnly=false;db.ignoreProfessionTools=true
 itemID=2901;classID=2;subID=14;equipLoc="INVTYPE_WEAPONMAINHAND"

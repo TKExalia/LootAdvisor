@@ -1,5 +1,5 @@
 local _, LA = ...
-LA.VERSION = "0.1.6"
+LA.VERSION = "0.1.7"
 LA.AUCTION_FACTOR = 0.95
 LA.SALVAGER_BONUS = 0.5
 LA.Order = {"vendor", "auction", "disenchant", "salvager"}
@@ -12,6 +12,7 @@ LA.Methods = {
 local defaults = {
     enabled=true, auction=true, disenchant=true, salvager=true, protectPawn=true,
     equipmentOnly=true, ignoreContainers=true, ignoreTrinkets=false, ignoreRelics=false, ignoreProfessionTools=true,
+    ignoreCommon=false, ignorePoor=false,
     letterMarkers=false, distinctSalvagerIcon=false,
     altDE=true, requireComplete=true, iconTooltip=false, size=42, minGain=0,
 }
@@ -123,6 +124,8 @@ function LA.InScope(item, settings)
     if item.id and settings.ignoredItems and settings.ignoredItems[item.id] then return false end
     if settings.ignoreProfessionTools and LA.IsProfessionTool(item) then return false end
     if settings.ignoreContainers and LA.IsContainer(item) then return false end
+    if settings.ignoreCommon and item.quality==1 then return false end
+    if settings.ignorePoor and item.quality==0 then return false end
     if settings.equipmentOnly and (type(slot)~="string" or slot=="" or slot=="INVTYPE_NON_EQUIP_IGNORE") then return false end
     if settings.ignoreTrinkets and slot=="INVTYPE_TRINKET" then return false end
     if settings.ignoreRelics and slot=="INVTYPE_RELIC" then return false end

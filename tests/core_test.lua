@@ -58,6 +58,26 @@ end
 item.classID=15;eq(LA.Choose(item,v,db,false),"vendor")
 item.classID=4;db.equipmentOnly=true
 item.equipLoc="INVTYPE_HEAD";eq(LA.Choose(item,v,db,false),"vendor")
+-- Common and Poor filters are independent and opt-in per character.
+eq(db.ignoreCommon,false);eq(db.ignorePoor,false)
+for _,equipmentOnly in ipairs({true,false}) do
+    db.equipmentOnly=equipmentOnly
+    for _,ignoreCommon in ipairs({true,false}) do
+        for _,ignorePoor in ipairs({true,false}) do
+            db.ignoreCommon=ignoreCommon;db.ignorePoor=ignorePoor
+            for quality=0,4 do
+                item.quality=quality
+                local excluded=(quality==1 and ignoreCommon) or (quality==0 and ignorePoor)
+                eq(LA.InScope(item,db),not excluded)
+                local method=LA.Choose(item,v,db,false)
+                if excluded then eq(method,nil) else eq(method,"vendor") end
+            end
+        end
+    end
+end
+db.ignoreCommon=true;db.ignorePoor=false
+eq(LA.Settings().ignoreCommon,true);eq(LA.Settings().ignorePoor,false)
+db.ignoreCommon=false;db.ignorePoor=false;db.equipmentOnly=true;item.quality=2
 -- Other scope filters are independent of equippable-only and DE eligibility.
 item.equipLoc="INVTYPE_WEAPONMAINHAND";item.classID=2;item.subID=14
 for _,id in ipairs({2901,7005,12709,269716,287069,259229,260811,5956,6219,10498,6218}) do
