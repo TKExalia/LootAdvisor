@@ -1,0 +1,8 @@
+# LootAdvisor development
+
+- Start with `git status -sb`, [Current status](DEVELOPMENT.md#current-status) and the newest entry at the top of [CHANGELOG.md](CHANGELOG.md). Check [README.md](README.md) for player behavior. Search only relevant modules and tests. Consult frozen history only for specific evidence.
+- Work independently through implementation and verification. Ask only for a real decision, missing access or necessary client evidence. Keep updates and test output short. Preserve unrelated work, use small tested commits on main and never force-push.
+- Target WoW Forever and Lua 5.1. Preserve per-character LootAdvisorDB settings and defaults. Keep recommendations advisory, click-through and combat-safe. Never mutate external addons, item button fields or GameTooltip. Preserve the version checks on Pawn native result reuse and PawnSpecIcons integration. Treat unknown values as unknown.
+- Add regression coverage for behavior changes. Before committing, run the [Windows suite](DEVELOPMENT.md#windows-regression-tests) or all [CI commands](.github/workflows/test.yml). Keep new tests in CI and new modules in the TOC and syntax checks. Report local, Actions and client evidence separately.
+- For runtime changes advance `LootAdvisor.toc` and `LA.VERSION` in Core.lua together, prepend a matching dated changelog entry and update README for player-visible changes. Keep the addon version unchanged for docs and tooling alone.
+- Every batch, update Current status in place with the baseline, verified results, remaining issues and next action. Move fixed issues out of open work, keep deferred ideas separate and leave the archive frozen. Record tooling changes in the development guide.

@@ -15,12 +15,13 @@ independently of Pawn. Native game icons are the default (gold coins for Vendor,
 parchment for Auction, Disenchant spell icon for both D and S). Enable the
 letter mode or the separate Arcane Salvager item icon in settings. The normal item tooltip is never modified.
 Optional separate valuation tooltips appear only over the recommendation icon.
-All icons are click-through.
+All icons are click-through. Recommendations are hidden during combat.
 
 ## Installation
 
 Clone this repository as `World of Warcraft\...\Interface\AddOns\LootAdvisor`
-or extract the release ZIP into AddOns. The folder must directly contain
+or extract the GitHub source ZIP and rename the extracted folder from
+`LootAdvisor-main` to `LootAdvisor` under AddOns. The folder must directly contain
 `LootAdvisor.toc`. Restart the game when installing a newly added addon.
 
 Optional integrations:
@@ -30,7 +31,7 @@ Optional integrations:
 
 ## Settings
 
-Type `/la` for the per-character settings panel.
+Type `/la` or `/lootadvisor` outside combat for the per-character settings panel.
 
 - Optional color-coded letters instead of native game icons; optionally distinguish the Salvager icon.
 - Equippable items only (default on); disable to include materials and consumables, including items stored in the reagent bag.
@@ -46,8 +47,8 @@ Type `/la` for the per-character settings panel.
 - Hide recommendations if an enabled eligible price is unknown (default on).
   Disable this only if you want the best *known* option even with incomplete data.
 - Enable an independent valuation tooltip (off by default).
-- `/la size 25-48` controls icon size as a percentage of slot width/height.
-- `/la gain 5` requires at least 5 silver improvement over vendoring.
+- `/la size 35` sets icon size to 35% of the slot (range 25-48, default 42).
+- `/la gain 5` requires at least 5 silver improvement over vendoring (default 0).
 - `/la on`, `/la off`, `/la refresh`, `/la status`.
 
 ## Valuation
@@ -72,8 +73,10 @@ spell knowledge, not per-item enchanting skill requirements.
 ## Scope and status
 
 v0.1.7 targets the stock WoW Forever bags (including Combined Backpack and the separate reagent bag).
-Custom bag replacements and actual client API/tooltip compatibility require
-live testing. The additive Salvager model is supported by community measurements
+Custom bag replacements are outside the supported scope. See
+[development status](DEVELOPMENT.md#current-status) for pending client checks
+and [Windows tests](DEVELOPMENT.md#windows-regression-tests) for local validation.
+The additive Salvager model is supported by community measurements
 and is not an assertion about the exact server implementation. LootAdvisor
 never takes action on items.
 
